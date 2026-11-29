@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maykreen [MAYKscREEN] — シルクスクリーン体験・料金案内</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF8F5',
+            washiSoft: '#F2EEE8',
+            sumi: '#1C1B1A',
+            vermilion: '#C83C2B',
+            indigoInk: '#1F3A52',
+            borderBeige: '#E2DDD5'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', 'serif'],
+            display: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B1A;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-washi text-sumi font-sans antialiased selection:bg-vermilion/20">
+
+  <!-- トップお知らせバー -->
+  <div class="bg-sumi text-washi text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide">
+    <span id="header-notice-text">不定期営業・完全予約制（1日3部制／各枠最大4名）｜まずは空き枠をご確認ください</span>
+  </div>
+
+  <!-- ヘッダー -->
+  <header class="border-b border-borderBeige bg-washi/95 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <!-- 青海波（せいがいは）丸紋SVG -->
+        <svg viewBox="0 0 60 60" class="w-9 h-9 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="#C43B28"/>
+          <circle cx="30" cy="30" r="24.5" stroke="#FAF8F5" stroke-width="1.3"/>
+          <path d="M16 25 A7 7 0 0 1 30 25" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M19 25 A4 4 0 0 1 27 25" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M30 25 A7 7 0 0 1 44 25" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M33 25 A4 4 0 0 1 41 25" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M10 33 A7 7 0 0 1 24 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M13 33 A4 4 0 0 1 21 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M23 33 A7 7 0 0 1 37 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M26 33 A4 4 0 0 1 34 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M36 33 A7 7 0 0 1 50 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M39 33 A4 4 0 0 1 47 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M16 41 A7 7 0 0 1 30 41" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M19 41 A4 4 0 0 1 27 41" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M30 41 A7 7 0 0 1 44 41" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M33 41 A4 4 0 0 1 41 41" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="font-display text-base sm:text-lg font-extrabold tracking-tight text-[#142030] block leading-none">maykreen</span>
+          <span class="font-display text-[10px] font-bold tracking-[0.18em] text-[#142030]/80 block mt-0.5">[MAYKscREEN]</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-5 text-xs font-bold text-sumi/80">
+        <a href="#section-pricing" class="hover:text-vermilion transition">料金メニュー</a>
+        <a href="#section-rules" class="hover:text-vermilion transition">持ち込み規定</a>
+        <a href="#section-simulator" class="hover:text-vermilion transition">料金計算</a>
+        <a href="form.html" class="hover:text-vermilion transition">予約フォーム</a>
+        <a href="#section-b2b" class="hover:text-vermilion transition">法人・出張出店</a>
+      </nav>
+
+      <a href="form.html" class="px-4 py-2 rounded-full bg-vermilion text-white text-xs font-bold shadow-sm hover:opacity-90 transition shrink-0">
+        予約フォームへ
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12 sm:space-y-16">
+
+    <!-- ヒーローセクション -->
+    <section class="text-center max-w-2xl mx-auto space-y-4">
+      <div class="flex justify-center">
+        <svg viewBox="0 0 420 175" class="w-full max-w-[330px] sm:max-w-[380px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="maykreen [MAYKscREEN] 公式ロゴ">
+          <g transform="translate(22, 16)">
+            <circle cx="30" cy="30" r="28" fill="#C43B28"/>
+            <circle cx="30" cy="30" r="24.5" stroke="#FAF8F5" stroke-width="1.3"/>
+            <path d="M16 25 A7 7 0 0 1 30 25" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M19 25 A4 4 0 0 1 27 25" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M30 25 A7 7 0 0 1 44 25" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M33 25 A4 4 0 0 1 41 25" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M10 33 A7 7 0 0 1 24 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M13 33 A4 4 0 0 1 21 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M23 33 A7 7 0 0 1 37 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M26 33 A4 4 0 0 1 34 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M36 33 A7 7 0 0 1 50 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M39 33 A4 4 0 0 1 47 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M16 41 A7 7 0 0 1 30 41" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M19 41 A4 4 0 0 1 27 41" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M30 41 A7 7 0 0 1 44 41" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M33 41 A4 4 0 0 1 41 41" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+          </g>
+          <text x="80" y="72" fill="#142030" font-family="'Inter', 'Noto Sans JP', sans-serif" font-weight="800" font-size="54" letter-spacing="-1.5">maykreen</text>
+          <text x="215" y="101" text-anchor="middle" fill="#142030" font-family="'Inter', monospace, sans-serif" font-weight="700" font-size="16.5" letter-spacing="3.5">[MAYKscREEN]</text>
+          <g transform="translate(12, 118)">
+            <rect x="0" y="0" width="152" height="27" rx="4" fill="#8C5830" stroke="#142030" stroke-width="2"/>
+            <path d="M4 9 Q 45 7, 92 9 T 148 8" stroke="#6E4220" stroke-width="1.3" fill="none"/>
+            <path d="M4 18 Q 55 20, 105 17 T 148 19" stroke="#6E4220" stroke-width="1.3" fill="none"/>
+            <circle cx="133" cy="12" r="3.2" stroke="#142030" stroke-width="1.2" fill="none"/>
+            <path d="M124 19 Q 133 14.5, 142 19" stroke="#142030" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <rect x="6" y="27" width="140" height="12" rx="1.5" fill="#EDEAE2" stroke="#142030" stroke-width="2"/>
+            <line x1="7" y1="32" x2="145" y2="32" stroke="#B69B7D" stroke-width="1.2"/>
+          </g>
+          <g fill="#425870">
+            <circle cx="182" cy="122" r="1.9"/><circle cx="195" cy="122" r="1.9"/><circle cx="208" cy="122" r="1.9"/><circle cx="221" cy="122" r="1.9"/><circle cx="234" cy="122" r="1.9"/><circle cx="247" cy="122" r="1.9"/><circle cx="260" cy="122" r="1.9"/><circle cx="273" cy="122" r="1.9"/><circle cx="286" cy="122" r="1.9"/><circle cx="299" cy="122" r="1.9"/><circle cx="312" cy="122" r="1.9"/><circle cx="325" cy="122" r="1.9"/><circle cx="338" cy="122" r="1.9"/><circle cx="351" cy="122" r="1.9"/><circle cx="364" cy="122" r="1.9"/><circle cx="377" cy="122" r="1.9"/><circle cx="390" cy="122" r="1.9"/>
+            <circle cx="188.5" cy="130" r="1.9"/><circle cx="201.5" cy="130" r="1.9"/><circle cx="214.5" cy="130" r="1.9"/><circle cx="227.5" cy="130" r="1.9"/><circle cx="240.5" cy="130" r="1.9"/><circle cx="253.5" cy="130" r="1.9"/><circle cx="266.5" cy="130" r="1.9"/><circle cx="279.5" cy="130" r="1.9"/><circle cx="292.5" cy="130" r="1.9"/><circle cx="305.5" cy="130" r="1.9"/><circle cx="318.5" cy="130" r="1.9"/><circle cx="331.5" cy="130" r="1.9"/><circle cx="344.5" cy="130" r="1.9"/><circle cx="357.5" cy="130" r="1.9"/><circle cx="370.5" cy="130" r="1.9"/><circle cx="383.5" cy="130" r="1.9"/>
+            <circle cx="182" cy="138" r="1.9"/><circle cx="195" cy="138" r="1.9"/><circle cx="208" cy="138" r="1.9"/><circle cx="221" cy="138" r="1.9"/><circle cx="234" cy="138" r="1.9"/><circle cx="247" cy="138" r="1.9"/><circle cx="260" cy="138" r="1.9"/><circle cx="273" cy="138" r="1.9"/><circle cx="286" cy="138" r="1.9"/><circle cx="299" cy="138" r="1.9"/><circle cx="312" cy="138" r="1.9"/><circle cx="325" cy="138" r="1.9"/><circle cx="338" cy="138" r="1.9"/><circle cx="351" cy="138" r="1.9"/><circle cx="364" cy="138" r="1.9"/><circle cx="377" cy="138" r="1.9"/><circle cx="390" cy="138" r="1.9"/>
+            <circle cx="188.5" cy="146" r="1.9"/><circle cx="201.5" cy="146" r="1.9"/><circle cx="214.5" cy="146" r="1.9"/><circle cx="227.5" cy="146" r="1.9"/><circle cx="240.5" cy="146" r="1.9"/><circle cx="253.5" cy="146" r="1.9"/><circle cx="266.5" cy="146" r="1.9"/><circle cx="279.5" cy="146" r="1.9"/><circle cx="292.5" cy="146" r="1.9"/><circle cx="305.5" cy="146" r="1.9"/><circle cx="318.5" cy="146" r="1.9"/><circle cx="331.5" cy="146" r="1.9"/><circle cx="344.5" cy="146" r="1.9"/><circle cx="357.5" cy="146" r="1.9"/><circle cx="370.5" cy="146" r="1.9"/><circle cx="383.5" cy="146" r="1.9"/>
+            <circle cx="182" cy="154" r="1.9"/><circle cx="195" cy="154" r="1.9"/><circle cx="208" cy="154" r="1.9"/><circle cx="221" cy="154" r="1.9"/><circle cx="234" cy="154" r="1.9"/><circle cx="247" cy="154" r="1.9"/><circle cx="260" cy="154" r="1.9"/><circle cx="273" cy="154" r="1.9"/><circle cx="286" cy="154" r="1.9"/><circle cx="299" cy="154" r="1.9"/><circle cx="312" cy="154" r="1.9"/><circle cx="325" cy="154" r="1.9"/><circle cx="338" cy="154" r="1.9"/><circle cx="351" cy="154" r="1.9"/><circle cx="364" cy="154" r="1.9"/><circle cx="377" cy="154" r="1.9"/><circle cx="390" cy="154" r="1.9"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="font-serif text-2xl sm:text-4xl font-bold text-sumi leading-snug">
+        暮らしの布に、自分だけの一刷りを。
+      </h1>
+      <p class="text-xs sm:text-sm text-sumi/75 leading-relaxed">
+        手ぶらでも、お気に入りの無地アイテムのお持ち込み（¥0）でも体験できる和モダン・シルクスクリーン工房です。
+      </p>
+    </section>
+
+    <!-- 出展・外部ワークショップ予定 -->
+    <section id="customer-events-section" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-display text-[10px] font-bold tracking-[0.2em] text-vermilion uppercase block">POP-UP &amp; EXHIBITION</span>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-sumi">出展・外部ワークショップ予定</h2>
+        </div>
+      </div>
+      <div id="customer-events-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- セクション1: 料金メニュー（3ステップ） -->
+    <section id="section-pricing" class="space-y-6">
+      <div class="border-b border-borderBeige pb-3 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="font-display text-[11px] font-bold tracking-[0.2em] text-vermilion uppercase block">01 / MENU &amp; PRICING</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-sumi">体験料金（シンプルな3ステップ）</h2>
+        </div>
+        <p class="text-xs text-sumi/65">※1名様あたりの基本料金（税込）</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-borderBeige shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigoInk text-white font-display text-[11px] font-bold tracking-wider">STEP 01</span>
+            <span class="text-xs font-bold text-sumi/60">製版を選ぶ</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-sumi">基本版代（1版あたり）</h3>
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-washi border border-borderBeige flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm text-sumi">オリジナル製版（A5相当まで）</p>
+                <p class="text-[11px] text-sumi/65 mt-0.5">手描きイラストやデータから当日その場で製版</p>
+              </div>
+              <span id="price-original-display" class="font-display text-xl font-bold text-vermilion shrink-0">¥1,200</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-washi border border-borderBeige flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm text-sumi">工房の既存デザイン版・保管版</p>
+                <p class="text-[11px] text-sumi/65 mt-0.5">和モダン柄や過去にご制作された保管版を使用</p>
+              </div>
+              <span id="price-existing-display" class="font-display text-xl font-bold text-sumi shrink-0">¥600</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-borderBeige shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigoInk text-white font-display text-[11px] font-bold tracking-wider">STEP 02</span>
+            <span class="text-xs font-bold text-sumi/60">インク色数を選ぶ</span>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-sumi">プリント代（インク1色ごと）</h3>
+          <div class="p-4 rounded-xl bg-washi border border-borderBeige flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-sm text-sumi">水性シルクスクリーンインク（1色につき）</p>
+              <p class="text-[11px] text-sumi/65 mt-1">墨黒・朱赤・藍色・生成りなど約15色から選択可能</p>
+            </div>
+            <span id="price-color-display" class="font-display text-xl font-bold text-indigoInk shrink-0">+¥200</span>
+          </div>
+          <p class="text-[11px] text-sumi/65 leading-relaxed">
+            ※単色刷り（1色）なら +¥200、2色刷りなら +¥400 となります。乾きが早くお洗濯にも強い専用インクを使用します。
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 03（スプレッドシート・管理画面から追加・更新可能） -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-borderBeige shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigoInk text-white font-display text-[11px] font-bold tracking-wider">STEP 03</span>
+            <h3 class="font-serif text-lg font-bold text-sumi">ベース素材（ボディ）を選ぶ</h3>
+          </div>
+          <span class="text-xs text-sumi/65">お持ち込み（¥0）または工房の無地ボディをご利用いただけます</span>
+        </div>
+        <div id="customer-material-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- セクション2: お持ち込み規定・免責事項 -->
+    <section id="section-rules" class="bg-washiSoft/80 rounded-2xl p-5 sm:p-7 border border-vermilion/25 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="font-display text-[11px] font-bold tracking-[0.2em] text-vermilion uppercase block">IMPORTANT NOTICE</span>
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-sumi">お持ち込み規定・免責事項（必ずご確認ください）</h2>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-vermilion/10 text-vermilion text-[11px] font-bold">事前確認必須</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="bg-white rounded-xl p-4 border border-borderBeige space-y-1.5">
+          <div class="flex items-center gap-2 text-indigoInk font-bold text-sm">
+            <span class="w-5 h-5 rounded-full bg-indigoInk text-white text-xs flex items-center justify-center">〇</span>
+            <span>プリント可能な素材</span>
+          </div>
+          <p class="text-xs text-sumi/75 leading-relaxed">
+            綿（コットン）・麻（リネン）・キャンバス生地など、熱乾燥に耐えられる<strong>平らで凹凸の少ない布製品</strong>。新品は一度水通し推奨。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-borderBeige space-y-1.5">
+          <div class="flex items-center gap-2 text-vermilion font-bold text-sm">
+            <span class="w-5 h-5 rounded-full bg-vermilion text-white text-xs flex items-center justify-center">×</span>
+            <span>お断りしている素材</span>
+          </div>
+          <p class="text-xs text-sumi/75 leading-relaxed">
+            ナイロン・撥水加工生地・フリース・厚手ニット・起毛素材・本革・合皮・熱に弱い化学繊維100%素材・凹凸や段差が激しい箇所。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-vermilion/30 space-y-1.5">
+          <div class="flex items-center gap-2 text-vermilion font-bold text-sm">
+            <span class="w-5 h-5 rounded-full bg-vermilion text-white text-xs flex items-center justify-center">！</span>
+            <span>仕上がり補償・免責事項</span>
+          </div>
+          <p class="text-xs text-sumi/75 leading-relaxed">
+            手作業体験のため、インクのにじみ・かすれ・位置ズレが生じる場合があります。<strong>お持ち込み品の弁償・返金補償はいたしかねます</strong>ので、高価な品や一点物はお控えください。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション3: 統合料金シミュレーター -->
+    <section id="section-simulator" class="bg-white rounded-2xl p-5 sm:p-7 border border-borderBeige shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderBeige pb-4">
+        <div>
+          <span class="font-display text-[11px] font-bold tracking-[0.2em] text-vermilion uppercase block">02 / PRICE SIMULATOR</span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-sumi">料金・概算シミュレーター</h2>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-washi border border-borderBeige">
+          <button type="button" id="sim-tab-personal" onclick="setSimulatorMode('personal')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold bg-indigoInk text-white shadow-sm transition">
+            個人体験（アトリエ予約）
+          </button>
+          <button type="button" id="sim-tab-b2b" onclick="setSimulatorMode('b2b')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-sumi/70 hover:text-sumi transition">
+            法人・イベント出店依頼（B2B）
+          </button>
+        </div>
+      </div>
+
+      <!-- 個人体験用フィールド -->
+      <div id="sim-fields-personal" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">参加人数（1人1版＋1素材）</label>
+          <select id="sim-personal-qty" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi">
+            <option value="1">1名様</option>
+            <option value="2">2名様</option>
+            <option value="3">3名様</option>
+            <option value="4">4名様（貸切上限）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">STEP 01：版タイプ</label>
+          <select id="sim-plate" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">STEP 02：インク色数</label>
+          <select id="sim-colors" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi">
+            <option value="1">1色刷り（単色）</option>
+            <option value="2">2色刷り</option>
+            <option value="3">3色刷り</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">STEP 03：ベース素材</label>
+          <select id="sim-material" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi"></select>
+        </div>
+      </div>
+
+      <!-- 法人・イベント出店依頼（B2B）用フィールド -->
+      <div id="sim-fields-b2b" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">ご依頼メニュー</label>
+          <select id="b2b-sim-type" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi">
+            <option value="event-dispatch">イベント出張出店依頼（¥35,000〜/1式）</option>
+            <option value="small-lot">小ロットオリジナル制作（10枚〜）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">想定体験人数 / 制作枚数</label>
+          <input type="number" id="b2b-sim-qty" min="1" max="500" value="20" oninput="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">製版プラン</label>
+          <select id="b2b-sim-plate" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi">
+            <option value="new">新規オリジナル製版（1版）</option>
+            <option value="multi">複数デザイン版（2版用意）</option>
+            <option value="repeat">リピート保管版（製版代 ¥0）</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sumi mb-1.5">B2B専用ベース素材</label>
+          <select id="b2b-sim-material" onchange="recalcUnifiedPrice()" class="w-full px-3 py-2.5 rounded-xl border border-borderBeige bg-washi text-sm font-bold text-sumi"></select>
+        </div>
+      </div>
+
+      <!-- 計算結果バー -->
+      <div class="rounded-2xl bg-washi border border-borderBeige p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-baseline gap-2.5">
+            <span class="text-xs font-bold text-sumi/70">お支払い目安（税込）</span>
+            <span id="sim-total-price" class="font-display text-2xl sm:text-3xl font-bold text-vermilion">¥1,400</span>
+            <span id="sim-unit-price-badge" class="hidden text-xs font-bold text-indigoInk"></span>
+          </div>
+          <p id="sim-breakdown-text" class="text-xs text-sumi/75"></p>
+          <p id="sim-result-subnote" class="text-[11px] text-sumi/55">※押すと予約フォーム（form.html）に計算内容が自動入力されます</p>
+        </div>
+
+        <button type="button" id="sim-action-btn" onclick="goToReservationFormWithSim()" class="px-5 py-3 rounded-xl bg-vermilion text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-90 transition shrink-0">
+          この内容で予約フォームへ進む →
+        </button>
+      </div>
+    </section>
+
+    <!-- 予約フォーム直行ボタン -->
+    <div class="text-center">
+      <a href="form.html" class="inline-block px-6 py-3.5 rounded-full border border-indigoInk text-indigoInk text-xs sm:text-sm font-bold hover:bg-indigoInk/5 transition">
+        計算せずに空き日程カレンダー・予約フォームを開く →
+      </a>
+    </div>
+
+    <!-- セクション4: 法人・イベント主催者様向け -->
+    <section id="section-b2b" class="space-y-5">
+      <div class="border-b border-borderBeige pb-3">
+        <span class="font-display text-[11px] font-bold tracking-[0.2em] text-vermilion uppercase block">03 / BUSINESS &amp; EVENT DISPATCH</span>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-sumi">法人・イベント主催者様向けサービス</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-borderBeige shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-vermilion/10 text-vermilion text-[11px] font-bold">イベント主催者・商業施設様</span>
+              <span class="font-display text-base font-bold text-vermilion">¥35,000〜 / 1式</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-sumi">出張ライブプリント出店依頼</h3>
+            <p class="text-xs text-sumi/75 leading-relaxed">
+              マルシェ・商業施設・地域イベント・学園祭などに機材一式をお持ち込みし、来場者様がその場で刷って持ち帰れるライブプリント体験ブースを出店いたします。
+            </p>
+          </div>
+          <button type="button" onclick="jumpToEventDispatchSimulator()" class="w-full py-2.5 px-4 rounded-xl bg-indigoInk text-white text-xs font-bold hover:opacity-90 transition">
+            出張出店の概算シミュレーターを開く →
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-borderBeige shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-indigoInk/10 text-indigoInk text-[11px] font-bold">店舗・チーム・ブランド様</span>
+              <span class="font-display text-sm font-bold text-indigoInk">10枚〜 小ロット対応</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-sumi">オリジナルウェア・ノベルティ制作</h3>
+            <p class="text-xs text-sumi/75 leading-relaxed">
+              スタッフTシャツ・店舗エプロン・展示会ノベルティトートなどを10枚からの小ロットで手刷り制作いたします。製版は保管可能なためリピート増刷も低コストです。
+            </p>
+          </div>
+          <button type="button" onclick="jumpToB2BSimulator()" class="w-full py-2.5 px-4 rounded-xl border border-indigoInk text-indigoInk text-xs font-bold hover:bg-indigoInk/5 transition">
+            小ロット制作の概算シミュレーターを開く →
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター＆スタッフログイン導線 -->
+  <footer class="no-print border-t border-borderBeige bg-washiSoft/60 py-10 px-4 mt-12 text-center space-y-3">
+    <div id="footer-brand-trigger" onclick="handleFooterSecretTap()" class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+      <svg viewBox="0 0 60 60" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="28" fill="#C43B28"/>
+        <circle cx="30" cy="30" r="24.5" stroke="#FAF8F5" stroke-width="1.3"/>
+        <path d="M16 25 A7 7 0 0 1 30 25" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M19 25 A4 4 0 0 1 27 25" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M30 25 A7 7 0 0 1 44 25" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M33 25 A4 4 0 0 1 41 25" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M10 33 A7 7 0 0 1 24 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M13 33 A4 4 0 0 1 21 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M23 33 A7 7 0 0 1 37 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M26 33 A4 4 0 0 1 34 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M36 33 A7 7 0 0 1 50 33" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M39 33 A4 4 0 0 1 47 33" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M16 41 A7 7 0 0 1 30 41" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M19 41 A4 4 0 0 1 27 41" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M30 41 A7 7 0 0 1 44 41" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M33 41 A4 4 0 0 1 41 41" stroke="#FAF8F5" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <span class="font-display text-sm font-bold tracking-[0.18em] text-[#142030]">maykreen [MAYKscREEN]</span>
+    </div>
+    <p class="text-[11px] text-sumi/60">Clean Work, Clean Space — Silkscreen Studio</p>
+    <div>
+      <button type="button" onclick="openAdminGate()" class="text-[10px] text-sumi/40 hover:text-sumi/70 underline">
+        STAFF / 管理者モード（商品・料金・イベント更新）
+      </button>
+    </div>
+  </footer>
+
+  <!-- スタッフ認証モーダル -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-sumi/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-6 space-y-4 shadow-xl">
+      <div class="text-center">
+        <span class="inline-block px-2 py-0.5 rounded bg-sumi/10 text-sumi font-display text-[10px] font-bold tracking-widest uppercase mb-1">Staff Only</span>
+        <h3 class="font-serif text-lg font-bold text-sumi">スタッフ・管理者認証</h3>
+        <p id="admin-auth-subtext" class="text-xs text-sumi/65 mt-1">管理用PINコードを入力してください</p>
+      </div>
+      <input type="password" id="admin-pin-input" maxlength="12" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full text-center font-display text-xl tracking-[0.35em] py-2.5 rounded-xl border border-borderBeige bg-washi" />
+      <div class="flex gap-2">
+        <button type="button" onclick="closeAdminGate()" class="flex-1 py-2.5 rounded-xl border border-borderBeige text-xs font-bold text-sumi">閉じる</button>
+        <button type="button" id="admin-pin-submit-btn" onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-sumi text-white text-xs font-bold">認証して開く</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- オーナー管理ダッシュボード（商品・料金・イベント・お知らせ・PIN） -->
+  <div id="admin-dashboard-overlay" class="hidden fixed inset-0 z-50 bg-washi overflow-y-auto">
+    <div class="bg-sumi text-white px-4 py-4 sticky top-0 z-10">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-display tracking-widest text-vermilion uppercase block">Studio Owner Console</span>
+          <h2 class="font-serif text-lg font-bold">maykreen サイト管理画面</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="admin-tab-pricing" onclick="switchAdminTab('pricing')" class="px-3 py-1.5 rounded-lg bg-vermilion text-white text-xs font-bold">1. 商品・料金</button>
+          <button type="button" id="admin-tab-events" onclick="switchAdminTab('events')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold">2. イベント</button>
+          <button type="button" id="admin-tab-notice" onclick="switchAdminTab('notice')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold">3. お知らせ・PIN</button>
+          <button type="button" onclick="closeAdminDashboard()" class="ml-2 px-3 py-1.5 rounded-lg bg-white text-sumi text-xs font-bold">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
+      <!-- タブ1: 商品・料金編集 -->
+      <div id="admin-panel-pricing" class="space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-borderBeige space-y-3">
+          <h3 class="font-serif text-base font-bold text-sumi">基本体験料金の編集</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-sumi mb-1">オリジナル製版（円）</label>
+              <input type="number" id="admin-price-original" class="w-full px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sumi mb-1">既存・保管版（円）</label>
+              <input type="number" id="admin-price-existing" class="w-full px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sumi mb-1">インク1色追加（円）</label>
+              <input type="number" id="admin-price-color" class="w-full px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm font-bold" />
+            </div>
+          </div>
+          <button type="button" onclick="adminSaveBasePricing()" class="px-5 py-2 rounded-xl bg-indigoInk text-white text-xs font-bold">基本料金を保存</button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-borderBeige space-y-3">
+          <h3 class="font-serif text-base font-bold text-sumi">工房ボディ商品・在庫・価格の追加・編集</h3>
+          <div id="admin-materials-list" class="space-y-2"></div>
+          <div class="pt-3 border-t border-borderBeige flex flex-wrap gap-2">
+            <input type="text" id="admin-new-mat-name" placeholder="新規アイテム名（例：エプロン）" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <input type="number" id="admin-new-mat-price" placeholder="価格（円）" class="w-28 px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <button type="button" onclick="adminAddMaterial()" class="px-4 py-2 rounded-xl bg-sumi text-white text-xs font-bold">アイテム追加</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- タブ2: イベント管理 -->
+      <div id="admin-panel-events" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-borderBeige space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-base font-bold text-sumi">イベント・POP-UP出展予定の追加</h3>
+            <button type="button" onclick="adminDeletePastEvents()" class="text-xs text-vermilion font-bold hover:underline">終了済みイベントを削除</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input type="date" id="admin-ev-date" class="px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <input type="text" id="admin-ev-time" placeholder="時間（例：10:00 – 16:00）" class="px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <input type="text" id="admin-ev-title" placeholder="イベント名" class="px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <input type="text" id="admin-ev-place" placeholder="会場・場所" class="px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <input type="text" id="admin-ev-desc" placeholder="補足案内（任意）" class="sm:col-span-2 px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+          </div>
+          <button type="button" onclick="adminAddEvent()" class="px-5 py-2 rounded-xl bg-indigoInk text-white text-xs font-bold">イベントを追加</button>
+        </div>
+        <div id="admin-events-list" class="space-y-3"></div>
+      </div>
+
+      <!-- タブ3: お知らせ・PIN設定 -->
+      <div id="admin-panel-notice" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-borderBeige space-y-3">
+          <h3 class="font-serif text-base font-bold text-sumi">ヘッダーお知らせ文言</h3>
+          <div class="flex gap-2">
+            <input type="text" id="admin-notice-input" class="flex-1 px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <button type="button" onclick="adminSaveNotice()" class="px-5 py-2 rounded-xl bg-indigoInk text-white text-xs font-bold">更新</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-borderBeige space-y-3">
+          <h3 class="font-serif text-base font-bold text-sumi">管理用PIN変更</h3>
+          <div class="flex gap-2">
+            <input type="text" id="admin-new-pin-input" maxlength="12" placeholder="新しいPIN（4〜12文字）" class="flex-1 px-3 py-2 rounded-xl border border-borderBeige bg-washi text-sm" />
+            <button type="button" onclick="adminSaveNewPin()" class="px-5 py-2 rounded-xl bg-vermilion text-white text-xs font-bold">PINを変更</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-sumi text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script>
+    const SITE_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxKwg8JaNRa32Itse9sHjSVTIZOajtdcncRyo3OkPnuThSG-M1mHtmqL_2-uwM31saT/exec";
+
+    let footerTapCount = 0;
+    let footerTapTimer = null;
+    let failedAttempts = 0;
+    let lockUntilTimestamp = 0;
+    let currentSimMode = 'personal';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeDateStr(dateVal) {
+      if (!dateVal) return '';
+      if (dateVal instanceof Date && !isNaN(dateVal.getTime())) {
+        const y = dateVal.getFullYear();
+        const m = String(dateVal.getMonth() + 1).padStart(2, '0');
+        const d = String(dateVal.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      const s = String(dateVal).trim().replace(/\//g, '-');
+      const match = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (!match) return s;
+      return `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}`;
+    }
+
+    function getTodayDateString() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isPastDate(dateStr) {
+      const norm = normalizeDateStr(dateStr);
+      if (!norm) return false;
+      return norm < getTodayDateString();
+    }
+
+    function formatJapaneseDate(dateStr) {
+      const norm = normalizeDateStr(dateStr);
+      if (!norm) return '';
+      const parts = norm.split('-');
+      if (parts.length !== 3) return norm;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return norm;
+      const weeks = ['日', '月', '火', '水', '木', '金', '土'];
+      return `${Number(parts[1])}月${Number(parts[2])}日（${weeks[d.getDay()]}）`;
+    }
+
+    function isBringMaterial(m) {
+      return Boolean(m && (m.isBring === true || m.isBring === 'TRUE' || m.id === 'bring'));
+    }
+
+    function isInStockMaterial(m) {
+      if (!m) return false;
+      if (isBringMaterial(m)) return true;
+      if (typeof m.inStock === 'boolean') return m.inStock;
+      if (typeof m.inStock === 'string') {
+        const v = m.inStock.trim().toUpperCase();
+        if (v === 'FALSE' || v === '0' || v === '在庫切れ' || v === '非公開') return false;
+      }
+      return m.inStock !== false;
+    }
+
+    function getDefaultState() {
+      const fmt = (offsetDays) => {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      };
+      return {
+        pin: '1234',
+        noticeText: '不定期営業・完全予約制（1日3部制／各枠最大4名）｜まずは空き枠をご確認ください',
+        pricing: { originalPlate: 1200, existingPlate: 600, perColor: 200 },
+        materials: [
+          { id: 'bring', name: 'お持ち込み（綿・麻など）', price: 0, inStock: true, isBring: true },
+          { id: 'sacoche', name: '無地サコッシュ', price: 500, inStock: true },
+          { id: 'tote', name: 'キャンバストート', price: 700, inStock: true },
+          { id: 'tshirt', name: 'ヘビーウェイトTシャツ', price: 1200, inStock: true }
+        ],
+        events: [
+          {
+            id: 'ev-1',
+            date: fmt(10),
+            time: '10:00 – 16:00',
+            title: 'サッポロ クラフトマーケット 出店',
+            place: '札幌市中央区・特設イベント広場',
+            desc: '和モダン限定版のライブプリント体験（予約不要）',
+            isPublished: true
+          }
+        ]
+      };
+    }
+
+    let studioState = getDefaultState();
+
+    const B2B_MATERIALS = [
+      { id: 'b2b-bring', name: '支給・お持ち込みボディ（¥0）', price: 0 },
+      { id: 'b2b-event-mini', name: 'イベント体験用ミニトート／ハンカチ', price: 350 },
+      { id: 'b2b-tote', name: 'ノベルティ用キャンバストート', price: 600 },
+      { id: 'b2b-tshirt', name: '法人・スタッフ用定番Tシャツ', price: 950 },
+      { id: 'b2b-custom', name: 'カタログ取り寄せ・特殊ウェア（要相談）', price: 0, isQuote: true }
+    ];
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    async function saveStudioState() {
+      syncAllCustomerViews();
+
+      if (!SITE_GAS_WEB_APP_URL) return;
+
+      try {
+        const body = new URLSearchParams({
+          pin: String(studioState.pin || ''),
+          stateJson: JSON.stringify(studioState)
+        });
+        const res = await fetch(SITE_GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: body.toString()
+        });
+        const result = await res.json();
+        if (result && result.success) {
+          if (result.state && typeof result.state === 'object') {
+            studioState = {
+              ...getDefaultState(),
+              ...result.state,
+              pricing: { ...getDefaultState().pricing, ...(result.state.pricing || {}) },
+              materials: Array.isArray(result.state.materials) ? result.state.materials : studioState.materials,
+              events: Array.isArray(result.state.events) ? result.state.events : studioState.events
+            };
+            syncAllCustomerViews();
+          }
+          showToast('スプレッドシートに反映しました');
+        } else {
+          showToast('保存エラー：' + ((result && result.message) || '確認してください'));
+        }
+      } catch (err) {
+        showToast('通信エラーのためシートに保存できませんでした');
+      }
+    }
+
+    function syncAllCustomerViews() {
+      const noticeEl = document.getElementById('header-notice-text');
+      if (noticeEl) noticeEl.textContent = studioState.noticeText || '';
+
+      const origEl = document.getElementById('price-original-display');
+      if (origEl) origEl.textContent = '¥' + Number(studioState.pricing.originalPlate || 0).toLocaleString();
+
+      const existEl = document.getElementById('price-existing-display');
+      if (existEl) existEl.textContent = '¥' + Number(studioState.pricing.existingPlate || 0).toLocaleString();
+
+      const colorEl = document.getElementById('price-color-display');
+      if (colorEl) colorEl.textContent = '+¥' + Number(studioState.pricing.perColor || 0).toLocaleString();
+
+      const materials = Array.isArray(studioState.materials) ? studioState.materials : [];
+      const bringItem = materials.find(m => isBringMaterial(m)) || {
+        id: 'bring',
+        name: 'お持ち込み（綿・麻など）',
+        price: 0,
+        inStock: true,
+        isBring: true
+      };
+      const shopItems = materials.filter(m => !isBringMaterial(m) && m && m.name);
+
+      const matContainer = document.getElementById('customer-material-cards');
+      if (matContainer) {
+        let cardsHtml = `
+          <div class="rounded-xl bg-washi border border-borderBeige p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded bg-indigoInk/10 text-indigoInk text-[10px] font-bold">お持ち込みOK</span>
+                <span class="text-[10px] text-sumi/55">綿・麻推奨</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-sumi">${escapeHtml(bringItem.name)}</h4>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-borderBeige/70 flex items-baseline justify-between">
+              <span class="text-[11px] text-sumi/60">ボディ代</span>
+              <span class="font-display text-xl font-bold text-indigoInk">¥0</span>
+            </div>
+          </div>
+        `;
+
+        shopItems.forEach(m => {
+          const inStock = isInStockMaterial(m);
+          const priceNum = Number(m.price || 0);
+          cardsHtml += `
+            <div class="rounded-xl ${inStock ? 'bg-white border-borderBeige' : 'bg-washiSoft/60 border-borderBeige/60 opacity-65'} border p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2 py-0.5 rounded ${inStock ? 'bg-vermilion/10 text-vermilion' : 'bg-sumi/10 text-sumi/60'} text-[10px] font-bold">
+                    ${inStock ? '工房在庫あり' : '在庫切れ'}
+                  </span>
+                  <span class="text-[10px] text-sumi/50">手ぶら体験</span>
+                </div>
+                <h4 class="font-bold text-sm sm:text-base text-sumi">${escapeHtml(m.name)}</h4>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-borderBeige/70 flex items-baseline justify-between">
+                <span class="text-[11px] text-sumi/60">1点あたり</span>
+                <span class="font-display text-xl font-bold text-sumi">¥${priceNum.toLocaleString()}</span>
+              </div>
+            </div>
+          `;
+        });
+        matContainer.innerHTML = cardsHtml;
+      }
+
+      const simPlate = document.getElementById('sim-plate');
+      if (simPlate) {
+        const prevPlate = simPlate.value;
+        simPlate.innerHTML = `
+          <option value="original">オリジナル製版（¥${Number(studioState.pricing.originalPlate || 0).toLocaleString()}/人）</option>
+          <option value="existing">既存・保管版（¥${Number(studioState.pricing.existingPlate || 0).toLocaleString()}/人）</option>
+        `;
+        if (prevPlate && Array.from(simPlate.options).some(o => o.value === prevPlate)) {
+          simPlate.value = prevPlate;
+        }
+      }
+
+      const simMat = document.getElementById('sim-material');
+      if (simMat) {
+        const prevMat = simMat.value;
+        const selectableMaterials = [bringItem, ...shopItems];
+        simMat.innerHTML = selectableMaterials.map((m, idx) => {
+          const valId = escapeHtml(m.id || `mat-${idx}`);
+          const inStock = isInStockMaterial(m);
+          const disabledAttr = !inStock ? 'disabled' : '';
+          const stockLabel = !inStock ? '（在庫切れ）' : '';
+          return `<option value="${valId}" ${disabledAttr}>${escapeHtml(m.name)}（¥${Number(m.price || 0).toLocaleString()}/人）${stockLabel}</option>`;
+        }).join('');
+
+        if (prevMat && Array.from(simMat.options).some(o => o.value === prevMat && !o.disabled)) {
+          simMat.value = prevMat;
+        } else {
+          const firstEnabled = Array.from(simMat.options).find(o => !o.disabled);
+          if (firstEnabled) simMat.value = firstEnabled.value;
+        }
+      }
+
+      const b2bMatSel = document.getElementById('b2b-sim-material');
+      if (b2bMatSel && b2bMatSel.options.length === 0) {
+        b2bMatSel.innerHTML = B2B_MATERIALS.map(m => {
+          const priceLabel = m.isQuote ? '別途お見積もり' : `¥${m.price.toLocaleString()}/点`;
+          return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}（${escapeHtml(priceLabel)}）</option>`;
+        }).join('');
+      }
+
+      const events = Array.isArray(studioState.events) ? studioState.events : [];
+      const publishedEvents = events
+        .map(e => ({ ...e, date: normalizeDateStr(e.date) }))
+        .filter(e => e.isPublished !== false && e.title && (!e.date || !isPastDate(e.date)))
+        .sort((a, b) => (a.date || '9999-99-99').localeCompare(b.date || '9999-99-99'));
+
+      const evSection = document.getElementById('customer-events-section');
+      const evContainer = document.getElementById('customer-events-container');
+      if (evSection && evContainer) {
+        if (publishedEvents.length > 0) {
+          evSection.classList.remove('hidden');
+          evContainer.innerHTML = publishedEvents.map(ev => `
+            <div class="bg-white rounded-xl p-4 border border-vermilion/25 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-xs font-bold text-vermilion mb-1">
+                  <span>${escapeHtml(formatJapaneseDate(ev.date))}</span>
+                  ${ev.time ? `<span class="text-sumi/40">|</span><span class="text-sumi/75">${escapeHtml(ev.time)}</span>` : ''}
+                </div>
+                <h3 class="font-serif text-base font-bold text-sumi">${escapeHtml(ev.title)}</h3>
+                ${ev.place ? `<p class="text-xs text-sumi/70 mt-1">会場：${escapeHtml(ev.place)}</p>` : ''}
+                ${ev.desc ? `<p class="text-[11px] text-sumi/65 mt-1.5 bg-washi rounded-lg px-2.5 py-1.5">${escapeHtml(ev.desc)}</p>` : ''}
+              </div>
+              <div class="pt-2 border-t border-borderBeige/60 flex justify-end">
+                <button type="button" onclick="jumpToEventDispatchSimulator()" class="text-[11px] font-bold text-indigoInk hover:underline">
+                  主催者様・イベント出張出店のご依頼はこちら →
+                </button>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          evSection.classList.add('hidden');
+        }
+      }
+
+      recalcUnifiedPrice();
+    }
+
+    function jumpToEventDispatchSimulator() {
+      setSimulatorMode('b2b');
+      const typeSel = document.getElementById('b2b-sim-type');
+      if (typeSel) typeSel.value = 'event-dispatch';
+      recalcUnifiedPrice();
+      const target = document.getElementById('section-simulator');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function jumpToB2BSimulator() {
+      setSimulatorMode('b2b');
+      const typeSel = document.getElementById('b2b-sim-type');
+      if (typeSel) typeSel.value = 'small-lot';
+      recalcUnifiedPrice();
+      const target = document.getElementById('section-simulator');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setSimulatorMode(mode) {
+      currentSimMode = mode;
+      const btnPersonal = document.getElementById('sim-tab-personal');
+      const btnB2B = document.getElementById('sim-tab-b2b');
+      const fieldsPersonal = document.getElementById('sim-fields-personal');
+      const fieldsB2B = document.getElementById('sim-fields-b2b');
+      const actionBtn = document.getElementById('sim-action-btn');
+      const subNote = document.getElementById('sim-result-subnote');
+
+      if (!btnPersonal || !btnB2B || !fieldsPersonal || !fieldsB2B || !actionBtn || !subNote) return;
+
+      if (mode === 'personal') {
+        btnPersonal.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold bg-indigoInk text-white shadow-sm transition';
+        btnB2B.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-sumi/70 hover:text-sumi transition';
+        fieldsPersonal.classList.remove('hidden');
+        fieldsB2B.classList.add('hidden');
+        actionBtn.textContent = 'この内容で予約フォームへ進む →';
+        subNote.textContent = '※押すと予約フォーム（form.html）に計算内容が自動入力されます';
+      } else {
+        btnB2B.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold bg-indigoInk text-white shadow-sm transition';
+        btnPersonal.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold text-sumi/70 hover:text-sumi transition';
+        fieldsB2B.classList.remove('hidden');
+        fieldsPersonal.classList.add('hidden');
+        actionBtn.textContent = 'この概算内容で相談フォームへ進む →';
+        subNote.textContent = '※押すと相談フォーム（form.html）に概算内容が自動入力されます';
+      }
+      recalcUnifiedPrice();
+    }
+
+    function recalcUnifiedPrice() {
+      const totalEl = document.getElementById('sim-total-price');
+      const unitEl = document.getElementById('sim-unit-price-badge');
+      const breakdownEl = document.getElementById('sim-breakdown-text');
+      if (!totalEl || !unitEl || !breakdownEl) return;
+
+      if (currentSimMode === 'personal') {
+        const qty = Number(document.getElementById('sim-personal-qty')?.value || 1);
+        const plateType = document.getElementById('sim-plate')?.value || 'original';
+        const colors = Number(document.getElementById('sim-colors')?.value || 1);
+        const matId = document.getElementById('sim-material')?.value || 'bring';
+
+        const platePrice = plateType === 'original' ? Number(studioState.pricing.originalPlate) : Number(studioState.pricing.existingPlate);
+        const inkPrice = colors * Number(studioState.pricing.perColor);
+        const matObj = studioState.materials.find(m => m.id === matId) || { name: 'お持ち込み', price: 0 };
+        const matPrice = Number(matObj.price || 0);
+
+        const perPersonTotal = platePrice + inkPrice + matPrice;
+        const grandTotal = perPersonTotal * qty;
+
+        totalEl.textContent = '¥' + grandTotal.toLocaleString();
+        if (qty > 1) {
+          unitEl.textContent = `（1人あたり ¥${perPersonTotal.toLocaleString()} × ${qty}名）`;
+          unitEl.classList.remove('hidden');
+        } else {
+          unitEl.classList.add('hidden');
+        }
+        breakdownEl.textContent = `内訳（${qty}名分）：版代 ¥${(platePrice * qty).toLocaleString()} ＋ インク代 ¥${(inkPrice * qty).toLocaleString()} ＋ 素材（${matObj.name}） ¥${(matPrice * qty).toLocaleString()}`;
+      } else {
+        const b2bType = document.getElementById('b2b-sim-type')?.value || 'event-dispatch';
+        const qty = Math.max(1, Number(document.getElementById('b2b-sim-qty')?.value || 20));
+        const plateType = document.getElementById('b2b-sim-plate')?.value || 'new';
+        const colors = 1;
+        const matId = document.getElementById('b2b-sim-material')?.value || 'b2b-bring';
+        const matObj = B2B_MATERIALS.find(m => m.id === matId) || B2B_MATERIALS[0];
+
+        if (b2bType === 'event-dispatch') {
+          const baseDispatch = 35000;
+          const extraPlates = plateType === 'multi' ? 3000 : 0;
+          const matTotal = matObj.isQuote ? 0 : matObj.price * qty;
+          const grandTotal = baseDispatch + extraPlates + matTotal;
+
+          totalEl.textContent = '¥' + grandTotal.toLocaleString() + '〜';
+          unitEl.textContent = `（基本出店1式 ¥35,000〜 ＋ 材料目安 ${qty}名分）`;
+          unitEl.classList.remove('hidden');
+          breakdownEl.textContent = `出張ライブプリント1式 ¥35,000〜${extraPlates ? ' ＋ 追加版 ¥3,000' : ''} ＋ 素材（${matObj.name} ${matObj.isQuote ? '別途相談' : '¥' + matTotal.toLocaleString()}）`;
+        } else {
+          const plateCost = plateType === 'repeat' ? 0 : (plateType === 'multi' ? 6000 : 3500) * colors;
+          const printUnit = 350;
+          const printTotal = printUnit * qty;
+          const matTotal = matObj.isQuote ? 0 : matObj.price * qty;
+          const grandTotal = plateCost + printTotal + matTotal;
+          const perUnit = Math.round(grandTotal / qty);
+
+          totalEl.textContent = '¥' + grandTotal.toLocaleString() + (matObj.isQuote ? '〜（＋ボディ代）' : '〜');
+          unitEl.textContent = `（1枚あたり目安 ¥${perUnit.toLocaleString()} / ${qty}枚）`;
+          unitEl.classList.remove('hidden');
+          breakdownEl.textContent = `製版代 ¥${plateCost.toLocaleString()} ＋ プリント加工 ¥${printTotal.toLocaleString()} ＋ 素材（${matObj.name} ${matObj.isQuote ? '別途相談' : '¥' + matTotal.toLocaleString()}）`;
+        }
+      }
+    }
+
+    // 計算結果を URL パラメータ (?booking_details=...) で form.html へ自動入力渡し
+    function goToReservationFormWithSim() {
+      let summaryText = '';
+
+      if (currentSimMode === 'personal') {
+        const qty = Number(document.getElementById('sim-personal-qty')?.value || 1);
+        const plateType = document.getElementById('sim-plate')?.value || 'original';
+        const plateLabel = plateType === 'original' ? 'オリジナル製版' : '既存・保管版';
+        const colors = Number(document.getElementById('sim-colors')?.value || 1);
+        const matId = document.getElementById('sim-material')?.value || 'bring';
+        const matObj = studioState.materials.find(m => m.id === matId) || { name: 'お持ち込み' };
+        const totalText = document.getElementById('sim-total-price')?.textContent || '';
+
+        summaryText = [
+          '【個人体験シミュレーター結果】',
+          `・参加人数：${qty}名様`,
+          `・製版：${plateLabel}`,
+          `・インク：${colors}色刷り`,
+          `・ベース素材：${matObj.name}`,
+          `・お支払い目安：${totalText}`
+        ].join('\n');
+      } else {
+        const b2bType = document.getElementById('b2b-sim-type')?.value || 'event-dispatch';
+        const typeLabel = b2bType === 'event-dispatch' ? 'イベント出張ライブプリント出店' : '法人・チーム小ロット制作';
+        const qty = document.getElementById('b2b-sim-qty')?.value || 20;
+        const plateType = document.getElementById('b2b-sim-plate')?.value || 'new';
+        const plateMap = { new: '新規オリジナル製版（1版）', multi: '複数デザイン版（2版）', repeat: 'リピート保管版' };
+        const matId = document.getElementById('b2b-sim-material')?.value || 'b2b-bring';
+        const matObj = B2B_MATERIALS.find(m => m.id === matId) || B2B_MATERIALS[0];
+        const totalText = document.getElementById('sim-total-price')?.textContent || '';
+
+        summaryText = [
+          '【法人・イベント出店シミュレーター結果】',
+          `・ご依頼内容：${typeLabel}`,
+          `・想定人数 / 枚数：${qty}`,
+          `・製版プラン：${plateMap[plateType] || ''}`,
+          `・ベース素材：${matObj.name}`,
+          `・概算目安：${totalText}`
+        ].join('\n');
+      }
+
+      const params = new URLSearchParams({
+        booking_details: summaryText
+      });
+      window.location.href = `form.html?${params.toString()}`;
+    }
+
+    // ==================== 管理者認証＆ダッシュボード ====================
+    function handleFooterSecretTap() {
+      footerTapCount += 1;
+      clearTimeout(footerTapTimer);
+      if (footerTapCount >= 5) {
+        footerTapCount = 0;
+        openAdminGate();
+        return;
+      }
+      footerTapTimer = setTimeout(() => {
+        footerTapCount = 0;
+      }, 1500);
+    }
+
+    function openAdminGate() {
+      const inputEl = document.getElementById('admin-pin-input');
+      if (inputEl) inputEl.value = '';
+      const subText = document.getElementById('admin-auth-subtext');
+      const now = Date.now();
+      if (subText) {
+        if (lockUntilTimestamp > now) {
+          const remainSec = Math.ceil((lockUntilTimestamp - now) / 1000);
+          subText.textContent = `ロック中：あと ${remainSec} 秒お待ちください`;
+          subText.className = 'text-xs text-vermilion font-bold mt-1';
+        } else {
+          subText.textContent = '管理用PINコードを入力してください';
+          subText.className = 'text-xs text-sumi/65 mt-1';
+        }
+      }
+      const modal = document.getElementById('admin-pin-modal');
+      if (modal) modal.classList.remove('hidden');
+      if (inputEl) setTimeout(() => inputEl.focus(), 50);
+    }
+
+    function closeAdminGate() {
+      const modal = document.getElementById('admin-pin-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const now = Date.now();
+      if (lockUntilTimestamp > now) {
+        const remainSec = Math.ceil((lockUntilTimestamp - now) / 1000);
+        showToast(`連続エラーのためロック中です（残り${remainSec}秒）`);
+        return;
+      }
+
+      const inputEl = document.getElementById('admin-pin-input');
+      const val = inputEl ? inputEl.value : '';
+      if (val === String(studioState.pin)) {
+        failedAttempts = 0;
+        closeAdminGate();
+        const dash = document.getElementById('admin-dashboard-overlay');
+        if (dash) dash.classList.remove('hidden');
+        renderAdminDashboard();
+      } else {
+        failedAttempts += 1;
+        if (inputEl) inputEl.value = '';
+        if (failedAttempts >= 3) {
+          lockUntilTimestamp = Date.now() + 5 * 60 * 1000;
+          failedAttempts = 0;
+          const subText = document.getElementById('admin-auth-subtext');
+          if (subText) {
+            subText.textContent = '3回連続エラーのため5分間ロックしました';
+            subText.className = 'text-xs text-vermilion font-bold mt-1';
+          }
+          showToast('3回連続で間違えたため5分間ロックされました');
+        } else {
+          showToast(`PINが正しくありません（残り${3 - failedAttempts}回）`);
+        }
+      }
+    }
+
+    function closeAdminDashboard() {
+      const dash = document.getElementById('admin-dashboard-overlay');
+      if (dash) dash.classList.add('hidden');
+      syncAllCustomerViews();
+    }
+
+    function switchAdminTab(tabName) {
+      ['pricing', 'events', 'notice'].forEach(t => {
+        const panel = document.getElementById('admin-panel-' + t);
+        const btn = document.getElementById('admin-tab-' + t);
+        if (!panel || !btn) return;
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg bg-vermilion text-white text-xs font-bold';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold';
+        }
+      });
+    }
+
+    function renderAdminDashboard() {
+      const pOrig = document.getElementById('admin-price-original');
+      const pExist = document.getElementById('admin-price-existing');
+      const pColor = document.getElementById('admin-price-color');
+      if (pOrig) pOrig.value = studioState.pricing.originalPlate;
+      if (pExist) pExist.value = studioState.pricing.existingPlate;
+      if (pColor) pColor.value = studioState.pricing.perColor;
+
+      const matListEl = document.getElementById('admin-materials-list');
+      if (matListEl) {
+        matListEl.innerHTML = studioState.materials.map(m => {
+          const safeId = escapeHtml(m.id);
+          const inStock = isInStockMaterial(m);
+          const isBring = isBringMaterial(m);
+          return `
+            <div class="p-3 rounded-xl bg-washi border border-borderBeige flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+                <input type="text" id="mat-name-${safeId}" value="${escapeHtml(m.name)}" class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg border border-borderBeige bg-white text-xs font-bold" />
+                <div class="flex items-center gap-1">
+                  <span class="text-xs text-sumi/65">¥</span>
+                  <input type="number" id="mat-price-${safeId}" value="${Number(m.price || 0)}" ${isBring ? 'readonly' : ''} class="w-20 px-2 py-1.5 rounded-lg border border-borderBeige bg-white text-xs font-bold" />
+                </div>
+                <button type="button" onclick="adminUpdateMaterial('${safeId}')" class="px-3 py-1.5 rounded-lg bg-indigoInk text-white text-xs font-bold">更新</button>
+              </div>
+              ${isBring ? '<span class="text-[11px] font-bold text-indigoInk px-2">基本メニュー</span>' : `
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adminToggleMaterialStock('${safeId}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${inStock ? 'bg-indigoInk/10 text-indigoInk' : 'bg-sumi/10 text-sumi/60'}">${inStock ? '在庫あり' : '在庫切れ'}</button>
+                  <button type="button" onclick="adminDeleteMaterial('${safeId}')" class="px-2.5 py-1.5 rounded-lg bg-vermilion/10 text-vermilion text-xs font-bold">削除</button>
+                </div>
+              `}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const evListEl = document.getElementById('admin-events-list');
+      if (evListEl) {
+        const sortedEv = [...studioState.events].sort((a, b) => normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
+        evListEl.innerHTML = sortedEv.map(ev => {
+          const safeId = escapeHtml(ev.id);
+          const pub = ev.isPublished !== false;
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-borderBeige flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                  <span class="text-vermilion">${escapeHtml(formatJapaneseDate(ev.date))} ${escapeHtml(ev.time)}</span>
+                  <span class="px-2 py-0.5 rounded ${pub ? 'bg-indigoInk/10 text-indigoInk' : 'bg-sumi/10 text-sumi/60'}">${pub ? '公開中' : '非公開'}</span>
+                </div>
+                <h4 class="font-bold text-sm text-sumi mt-1">${escapeHtml(ev.title)}（${escapeHtml(ev.place)}）</h4>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="adminToggleEventPublish('${safeId}')" class="px-3 py-1.5 rounded-lg border border-borderBeige text-xs font-bold text-sumi">${pub ? '非公開にする' : '公開する'}</button>
+                <button type="button" onclick="adminDeleteEvent('${safeId}')" class="px-3 py-1.5 rounded-lg bg-vermilion/10 text-vermilion text-xs font-bold">削除</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const noticeInput = document.getElementById('admin-notice-input');
+      if (noticeInput) noticeInput.value = studioState.noticeText;
+    }
+
+    function adminSaveBasePricing() {
+      studioState.pricing.originalPlate = Math.max(0, Number(document.getElementById('admin-price-original')?.value) || 0);
+      studioState.pricing.existingPlate = Math.max(0, Number(document.getElementById('admin-price-existing')?.value) || 0);
+      studioState.pricing.perColor = Math.max(0, Number(document.getElementById('admin-price-color')?.value) || 0);
+      saveStudioState();
+    }
+
+    function adminToggleMaterialStock(id) {
+      const m = studioState.materials.find(x => x.id === id);
+      if (!m) return;
+      m.inStock = !isInStockMaterial(m);
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminUpdateMaterial(id) {
+      const m = studioState.materials.find(x => x.id === id);
+      if (!m) return;
+      const nameInput = document.getElementById('mat-name-' + id);
+      const priceInput = document.getElementById('mat-price-' + id);
+      if (nameInput && nameInput.value.trim()) {
+        m.name = nameInput.value.trim();
+      }
+      if (priceInput && !isBringMaterial(m)) {
+        m.price = Math.max(0, Number(priceInput.value) || 0);
+      }
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminAddMaterial() {
+      const nameVal = (document.getElementById('admin-new-mat-name')?.value || '').trim();
+      const priceVal = Math.max(0, Number(document.getElementById('admin-new-mat-price')?.value) || 0);
+      if (!nameVal) {
+        showToast('アイテム名を入力してください');
+        return;
+      }
+      studioState.materials.push({
+        id: 'mat-' + Date.now(),
+        name: nameVal,
+        price: priceVal,
+        inStock: true
+      });
+      const nEl = document.getElementById('admin-new-mat-name');
+      const pEl = document.getElementById('admin-new-mat-price');
+      if (nEl) nEl.value = '';
+      if (pEl) pEl.value = '';
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminDeleteMaterial(id) {
+      studioState.materials = studioState.materials.filter(x => x.id !== id);
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminAddEvent() {
+      const dateVal = normalizeDateStr(document.getElementById('admin-ev-date')?.value);
+      const timeVal = (document.getElementById('admin-ev-time')?.value || '').trim() || '10:00 – 16:00';
+      const titleVal = (document.getElementById('admin-ev-title')?.value || '').trim();
+      const placeVal = (document.getElementById('admin-ev-place')?.value || '').trim();
+      const descVal = (document.getElementById('admin-ev-desc')?.value || '').trim();
+      if (!dateVal || !titleVal) {
+        showToast('開催日とイベント名を入力してください');
+        return;
+      }
+      studioState.events.push({
+        id: 'ev-' + Date.now(),
+        date: dateVal,
+        time: timeVal,
+        title: titleVal,
+        place: placeVal || '会場未定',
+        desc: descVal,
+        isPublished: true
+      });
+      ['admin-ev-title', 'admin-ev-place', 'admin-ev-desc'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminToggleEventPublish(id) {
+      const ev = studioState.events.find(x => x.id === id);
+      if (!ev) return;
+      ev.isPublished = ev.isPublished === false ? true : false;
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminDeleteEvent(id) {
+      studioState.events = studioState.events.filter(x => x.id !== id);
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminDeletePastEvents() {
+      studioState.events = studioState.events.filter(x => !isPastDate(x.date));
+      saveStudioState();
+      renderAdminDashboard();
+    }
+
+    function adminSaveNotice() {
+      const txt = (document.getElementById('admin-notice-input')?.value || '').trim();
+      if (!txt) return;
+      studioState.noticeText = txt;
+      saveStudioState();
+    }
+
+    function adminSaveNewPin() {
+      const inputEl = document.getElementById('admin-new-pin-input');
+      const np = (inputEl?.value || '').trim();
+      if (np.length < 4) {
+        showToast('PINは4文字以上で入力してください');
+        return;
+      }
+      studioState.pin = np;
+      if (inputEl) inputEl.value = '';
+      saveStudioState();
+    }
+
+    // スプレッドシートから最新データを読み込み（JSONP）
+    function fetchSiteStateJsonp() {
+      return new Promise(resolve => {
+        if (!SITE_GAS_WEB_APP_URL) {
+          resolve(null);
+          return;
+        }
+        const cbName = "maykreenSiteCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        let done = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (!done) { done = true; cleanup(); resolve(null); }
+        }, 8000);
+
+        window[cbName] = data => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          if (data && data.success && data.state && typeof data.state === "object") {
+            resolve(data.state);
+          } else {
+            resolve(null);
+          }
+        };
+
+        script.onerror = () => {
+          if (!done) { done = true; clearTimeout(timer); cleanup(); resolve(null); }
+        };
+
+        const sep = SITE_GAS_WEB_APP_URL.includes("?") ? "&" : "?";
+        script.src = `${SITE_GAS_WEB_APP_URL}${sep}callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function initSite() {
+      syncAllCustomerViews();
+      const remoteState = await fetchSiteStateJsonp();
+      if (remoteState) {
+        studioState = {
+          ...getDefaultState(),
+          ...remoteState,
+          pricing: { ...getDefaultState().pricing, ...(remoteState.pricing || {}) },
+          materials: Array.isArray(remoteState.materials) ? remoteState.materials : getDefaultState().materials,
+          events: Array.isArray(remoteState.events) ? remoteState.events : getDefaultState().events
+        };
+        syncAllCustomerViews();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSite);
+    } else {
+      initSite();
+    }
+  </script>
+</body>
+</html>

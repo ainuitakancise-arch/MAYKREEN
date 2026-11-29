@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="シルクスクリーン工房 maykreen の予約・ご相談フォーム">
+<title>予約・ご相談フォーム | maykreen</title>
+<style>
+:root{color-scheme:light;--ink:#30332f;--muted:#777b73;--line:#e7e8e1;--paper:#fffefa;--canvas:#f5f5ef;--accent:#8b9a83;--accent-dark:#65765e;--soft:#f0f2eb;--danger:#a34d43}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Yu Gothic",sans-serif;line-height:1.75;letter-spacing:.02em}
+.page{width:min(100% - 24px,760px);margin:auto;padding:36px 0 58px}.brand{text-align:center;margin-bottom:28px}.brand-mark{font:400 clamp(34px,8vw,48px) Georgia,serif;letter-spacing:.13em}.brand-sub{color:var(--muted);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.intro{text-align:center;margin:0 auto 28px}.eyebrow{color:var(--accent-dark);font-size:11px;font-weight:700;letter-spacing:.18em}h1{font-size:clamp(23px,5vw,30px);font-weight:600;letter-spacing:.07em;margin:7px 0}.intro p{color:var(--muted);font-size:13px;margin:0}
+form,.notice{background:var(--paper);border:1px solid var(--line);border-radius:18px}form{padding:clamp(18px,5vw,36px);box-shadow:0 12px 36px #31362b0b}.section-label{margin:0 0 22px;padding-bottom:11px;border-bottom:1px solid var(--line);color:var(--accent-dark);font-size:11px;letter-spacing:.16em;font-weight:700}
+.field{margin-bottom:26px}label,.legend{display:block;margin-bottom:8px;font-size:14px;font-weight:650}.required,.optional{margin-left:7px;font-size:10px;vertical-align:2px}.required{color:#9a5b4f}.optional{color:#85897f;font-weight:400}.help{margin:-2px 0 10px;color:var(--muted);font-size:12px}
+input[type=text],textarea{width:100%;min-height:49px;padding:12px 14px;border:1px solid #dfe1d9;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px;outline:none}textarea{min-height:120px;resize:vertical}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b9a8326}input::placeholder,textarea::placeholder{color:#a4a79f}
+.calendar-wrap{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.calendar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.month-label{font-weight:700;font-size:15px;letter-spacing:.04em}.month-nav{display:flex;gap:7px}.month-nav button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:18px;cursor:pointer}.month-nav button:disabled{opacity:.3;cursor:not-allowed}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}.day{min-height:84px;border:1px solid #eceee7;border-radius:9px;background:#fbfbf8;padding:5px 4px;text-align:left;min-width:0}.day.empty{border-color:transparent;background:transparent}.day-number{font-size:12px;font-weight:650;display:block;margin-bottom:4px}.day.unavailable{color:#b7bab1;background:#fafaf7}.day.available{border-color:#dce3d6;background:#f7f9f4}.day.today .day-number{color:var(--accent-dark)}.slot{display:block;width:100%;border:0;border-radius:5px;background:#e8ede4;color:#53644d;padding:3px 2px;margin-top:3px;font-size:9px;line-height:1.35;text-align:center;cursor:pointer;white-space:normal}.slot:hover{background:#dce5d6}.slot.selected{background:var(--accent-dark);color:white}.slot{white-space:pre-line}.slot.remaining{background:#f5edda;color:#79633b}.slot.full{background:#f0efec;color:#a3a49e;cursor:not-allowed;text-decoration:line-through}.slot:disabled{opacity:1}.slot:focus-visible,.month-nav button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}.no-slots{font-size:9px;color:#b0b3aa;display:block;line-height:1.3}.event-mark{display:inline-block;margin:2px 0 3px;padding:2px 5px;border-radius:4px;background:#eee8d9;color:#79633b;font-size:8px;font-weight:700;letter-spacing:.04em}.event-info{display:block;color:#6d6047;font-size:8px;line-height:1.35;overflow-wrap:anywhere;margin-top:2px}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px;color:var(--muted);font-size:10px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#dce5d6;margin-right:5px}.selection-summary{margin-top:12px;padding:11px 13px;border-radius:9px;background:var(--soft);font-size:12px}.selection-summary strong{color:var(--accent-dark)}.calendar-error{color:var(--danger);font-size:12px;margin-top:7px;min-height:18px}
+.choice-list{display:grid;gap:8px}.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;cursor:pointer;font-size:13px;font-weight:450}.choice:has(input:checked){border-color:var(--accent);background:var(--soft)}input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent-dark);flex:none}
+.terms{padding:15px;background:#f7f7f2;border-radius:12px}.terms .choice{padding:0;border:0;background:transparent}.terms .help{margin-bottom:10px}
+.submit-area{margin-top:30px;text-align:center}button.submit{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--accent-dark);color:white;font:inherit;font-size:14px;font-weight:650;letter-spacing:.1em;cursor:pointer}button.submit:hover{background:#53654d}button.submit:disabled{opacity:.6;cursor:not-allowed}.submit-note{margin:10px 0 0;color:var(--muted);font-size:11px}.status{display:none;margin-top:16px;padding:14px;border-radius:10px;background:var(--soft);font-size:12px;white-space:pre-wrap}.status.show{display:block}.notice{margin-top:16px;padding:17px 19px;color:var(--muted);font-size:12px}.notice strong{color:var(--ink)}footer{text-align:center;margin-top:28px;color:#92958c;font:11px Georgia,serif;letter-spacing:.14em}
+@media(max-width:500px){.page{padding-top:26px}.calendar-wrap{padding:9px}.calendar-grid{gap:3px}.day{min-height:76px;padding:4px 2px}.day-number{font-size:11px}.slot{font-size:8px;padding:3px 1px}.no-slots{font-size:8px}.weekday{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="brand"><div class="brand-mark">maykreen</div><div class="brand-sub">silkscreen studio</div></header>
+<section class="intro"><div class="eyebrow">RESERVATION / INQUIRY</div><h1>予約・ご相談フォーム</h1><p>カレンダーから受付可能な日時をお選びください。<br>内容を確認後、工房より折り返しご連絡いたします。</p></section>
+<form id="bookingForm">
+<p class="section-label">01 — ご利用内容</p>
+<div class="field"><label for="booking_details">計算・選択内容の確認 <span class="optional">任意・事前入力</span></label><p class="help">Webページで選択・計算された内容が自動で入ります。必要に応じて追記・修正してください。</p><textarea id="booking_details" name="booking_details" placeholder="Webページで選択・計算した内容がここに表示されます。"></textarea></div>
+
+<div class="field">
+<span class="legend">ご希望日時 <span class="required">必須</span></span>
+<p class="help">工房が受付可能に設定した日付だけが選択できます。日付の中に表示された時間帯をタップしてください。</p>
+<div class="calendar-wrap">
+  <div class="calendar-top"><div id="monthLabel" class="month-label" aria-live="polite"></div><div class="month-nav"><button type="button" id="prevMonth" aria-label="前の月">‹</button><button type="button" id="nextMonth" aria-label="次の月">›</button></div></div>
+  <div class="calendar-grid" id="calendarGrid" aria-label="予約可能日カレンダー"></div>
+  <div class="calendar-legend"><span><i class="legend-dot"></i>受付可能</span><span>時間帯を選択してください</span></div>
+  <div class="selection-summary" id="selectionSummary">まだ日時が選択されていません。</div>
+  <div class="calendar-error" id="calendarError" role="alert"></div>
+</div>
+<input type="hidden" id="preferred_date" name="preferred_date" required>
+<input type="hidden" id="preferred_time" name="preferred_time" required>
+</div>
+
+<p class="section-label" style="margin-top:34px">02 — ご連絡先</p>
+<div class="field"><label for="customer_name">お名前（またはニックネーム） <span class="required">必須</span></label><input id="customer_name" name="customer_name" type="text" autocomplete="name" placeholder="例：山田 花子" required></div>
+<div class="field"><label for="reply_contact">返信先連絡先 <span class="required">必須</span></label><p class="help">メールアドレス、または Instagram アカウント名をご記入ください。</p><input id="reply_contact" name="reply_contact" type="text" placeholder="例：name@example.com / @account" required></div>
+<div class="field"><label for="item_details">持ち込みアイテムの詳細 <span class="optional">任意</span></label><p class="help">持ち込み品がある場合は、素材（綿・キャンバス等）やアイテムの種類をご記入ください。</p><textarea id="item_details" name="item_details" placeholder="例：綿100%のトートバッグを2点持ち込み予定"></textarea></div>
+
+<p class="section-label" style="margin-top:34px">03 — ご確認・同意</p>
+<div class="field terms"><p class="help">お申し込み前に、持ち込み素材と仕上がりに関する規定をご確認ください。</p><label class="choice"><input id="terms_agreed" name="terms_agreed" type="checkbox" value="同意する" required><span>綿・キャンバス等の素材制限および、持ち込み品の仕上がり補償なし（免責事項）を確認し、同意します。</span></label></div>
+<div class="submit-area"><button class="submit" id="submitBtn" type="submit">仮予約を送信する</button><p class="submit-note">送信後、工房からの返信をもって日程確定となります。</p></div>
+<div id="formStatus" class="status" role="status" aria-live="polite"></div>
+</form>
+<aside class="notice"><strong>ご予約について</strong><br>このフォームは予約の仮受付です。送信時点では予約は確定しません。営業日・空き状況を確認のうえ、工房からご連絡いたします。</aside>
+<footer>maykreen — silkscreen studio</footer>
+</main>
+<script>
+const OPEN_SLOTS = {
+  "2026-12-06": [
+    { time: "10:30–12:30", status: "remaining" },
+    { time: "13:30–15:30", status: "full" }
+  ],
+  "2026-12-12": [
+    { time: "13:30–15:30", status: "open" }
+  ],
+  "2026-12-13": [
+    { time: "13:30–15:30", status: "open" },
+    { time: "16:30–18:30", status: "open" }
+  ],
+  "2026-12-21": [
+    { time: "10:30–12:30", status: "open" }
+  ]
+};
+
+const EVENTS = {
+  "2026-12-20": {
+    name: "子ども万博mini in平取",
+    venue: "平取町中央公民館"
+  }
+};
+
+const CLOSED_DAYS = {
+  "2026-12-05": "臨時休業",
+  "2026-12-20": "イベントのため受付停止",
+  "2026-12-22": "臨時休業",
+  "2026-12-25": "満席"
+};
+
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxc1E3S80PJW-ZhR_f0QG0QwPrTDz-gpTaL2VviFp8CKb_SFnl0x78Kg_FcFCEIEMY/exec";
+const DEFAULT_CAPACITY = 2;
+
+const form = document.getElementById("bookingForm");
+const submitBtn = document.getElementById("submitBtn");
+const dateField = document.getElementById("preferred_date");
+const timeField = document.getElementById("preferred_time");
+const grid = document.getElementById("calendarGrid");
+const monthLabel = document.getElementById("monthLabel");
+const summary = document.getElementById("selectionSummary");
+const errorBox = document.getElementById("calendarError");
+const statusBox = document.getElementById("formStatus");
+const times = ["10:30–12:30", "13:30–15:30", "16:30–18:30"];
+const today = new Date(); today.setHours(0,0,0,0);
+let shownMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+let selectedDate = "";
+let selectedTime = "";
+let approvedCounts = {};
+let slotCapacity = DEFAULT_CAPACITY;
+
+const pad = n => String(n).padStart(2,"0");
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const normalizeTime = t => String(t || "").trim().replace(/[‐‑‒–—−～〜]/g, "–").replace(/\s+/g, "");
+const monthNames = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+
+function getSlotStatus(dateKey, slotObj){
+  const normTime = normalizeTime(slotObj.time);
+  const countKey = `${dateKey}|${normTime}`;
+  if (Object.prototype.hasOwnProperty.call(approvedCounts, countKey)) {
+    const approved = Number(approvedCounts[countKey]) || 0;
+    if (approved >= slotCapacity) return "full";
+    if (approved === 1) return "remaining";
+    return "open";
+  }
+  return slotObj.status || "open";
+}
+
+function getNormalizedSlotsForDate(dateKey){
+  return (OPEN_SLOTS[dateKey] || [])
+    .map(item => typeof item === "string" ? { time: item, status: "open" } : item)
+    .filter(slot => slot && times.includes(normalizeTime(slot.time)))
+    .map(slot => {
+      const time = normalizeTime(slot.time);
+      const status = getSlotStatus(dateKey, { ...slot, time });
+      return { time, status };
+    });
+}
+
+function renderCalendar(){
+  grid.innerHTML = "";
+  monthLabel.textContent = `${shownMonth.getFullYear()}年 ${monthNames[shownMonth.getMonth()]}`;
+  ["日","月","火","水","木","金","土"].forEach(day=>{
+    const el=document.createElement("div"); el.className="weekday"; el.textContent=day; grid.append(el);
+  });
+  const first = new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);
+  const last = new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,0);
+  for(let i=0;i<first.getDay();i++){const blank=document.createElement("div");blank.className="day empty";grid.append(blank);}
+  for(let n=1;n<=last.getDate();n++){
+    const date=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),n);
+    const key=keyOf(date);
+    const slots=getNormalizedSlotsForDate(key);
+    const cell=document.createElement("div");
+    cell.className="day"+(slots.length?" available":" unavailable")+(key===keyOf(today)?" today":"");
+    const num=document.createElement("span");num.className="day-number";num.textContent=n;cell.append(num);
+    const eventInfo = EVENTS[key];
+    if(date<today){
+      const note=document.createElement("span");note.className="no-slots";note.textContent="受付終了";cell.append(note);
+    } else if(eventInfo){
+      const mark=document.createElement("span");mark.className="event-mark";mark.textContent="EVENT";cell.append(mark);
+      if(eventInfo.name){
+        const name=document.createElement("span");name.className="event-info";name.textContent=eventInfo.name;cell.append(name);
+      }
+      if(eventInfo.venue){
+        const venue=document.createElement("span");venue.className="event-info";venue.textContent=eventInfo.venue;cell.append(venue);
+      }
+    } else if(!slots.length){
+      const note=document.createElement("span");note.className="no-slots";note.textContent=CLOSED_DAYS[key]||"受付なし";cell.append(note);
+    } else {
+      slots.forEach(slot=>{
+        const b=document.createElement("button");b.type="button";b.className="slot";
+        const statusText=slot.status==="remaining"?"残り1枠":slot.status==="full"?"満席":"受付中";
+        b.textContent=`${slot.time}\n${statusText}`;
+        b.setAttribute("aria-label",`${key} ${slot.time} ${statusText}`);
+        if(slot.status==="remaining")b.classList.add("remaining");
+        if(slot.status==="full"){
+          b.classList.add("full");
+          b.disabled=true;
+          if(selectedDate===key&&selectedTime===slot.time){
+            selectedDate="";selectedTime="";dateField.value="";timeField.value="";
+            summary.textContent="選択中の日時が満席になったため解除しました。別の枠をお選びください。";
+          }
+        } else {
+          if(selectedDate===key&&selectedTime===slot.time)b.classList.add("selected");
+          b.addEventListener("click",()=>selectSlot(key,slot.time));
+        }
+        cell.append(b);
+      });
+    }
+    grid.append(cell);
+  }
+  const prevMonthDate=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);
+  document.getElementById("prevMonth").disabled=prevMonthDate<new Date(today.getFullYear(),today.getMonth(),1);
+}
+
+function selectSlot(date,time){
+  selectedDate=date;selectedTime=time;dateField.value=date;timeField.value=time;
+  errorBox.textContent="";
+  summary.innerHTML=`選択中：<strong>${date.replaceAll("-","/")}（${["日","月","火","水","木","金","土"][new Date(date+"T00:00:00").getDay()]}） ${time}</strong>`;
+  renderCalendar();
+}
+
+function applyRemoteScheduleData(data){
+  if (!data || typeof data !== "object") return;
+  if (data.counts && typeof data.counts === "object") {
+    approvedCounts = data.counts;
+  }
+  if (Number(data.capacity) > 0) {
+    slotCapacity = Number(data.capacity);
+  }
+  if (data.openSlots && typeof data.openSlots === "object") {
+    Object.keys(data.openSlots).forEach(dateKey => {
+      const normKey = String(dateKey).trim().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(normKey) && Array.isArray(data.openSlots[dateKey])) {
+        OPEN_SLOTS[normKey] = data.openSlots[dateKey];
+      }
+    });
+  }
+  if (data.events && typeof data.events === "object") {
+    Object.keys(data.events).forEach(dateKey => {
+      const normKey = String(dateKey).trim().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(normKey) && data.events[dateKey]) {
+        EVENTS[normKey] = data.events[dateKey];
+      }
+    });
+  }
+  if (data.closedDays && typeof data.closedDays === "object") {
+    Object.keys(data.closedDays).forEach(dateKey => {
+      const normKey = String(dateKey).trim().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(normKey)) {
+        CLOSED_DAYS[normKey] = data.closedDays[dateKey];
+      }
+    });
+  }
+}
+
+function fetchAvailabilityJsonp(){
+  return new Promise(resolve => {
+    if (!GAS_WEB_APP_URL) { resolve(false); return; }
+    const callbackName = "maykreenAvailabilityCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const script = document.createElement("script");
+    let settled = false;
+
+    const cleanup = () => {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+    };
+
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        cleanup();
+        resolve(false);
+      }
+    }, 8000);
+
+    window[callbackName] = data => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      cleanup();
+      if (data && data.success) {
+        applyRemoteScheduleData(data);
+        resolve(true);
+      } else {
+        resolve(false);
+      }
+    };
+
+    script.onerror = () => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        cleanup();
+        resolve(false);
+      }
+    };
+
+    const sep = GAS_WEB_APP_URL.includes("?") ? "&" : "?";
+    script.src = `${GAS_WEB_APP_URL}${sep}callback=${encodeURIComponent(callbackName)}&_=${Date.now()}`;
+    document.body.appendChild(script);
+  });
+}
+
+document.getElementById("prevMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);renderCalendar();});
+document.getElementById("nextMonth").addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);renderCalendar();});
+
+const params=new URLSearchParams(location.search);
+for(const name of ["booking_details","details","summary"]){const value=params.get(name);if(value){document.getElementById("booking_details").value=value;break;}}
+
+renderCalendar();
+fetchAvailabilityJsonp().then(ok => {
+  if (ok) renderCalendar();
+});
+
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  statusBox.classList.remove("show");
+  errorBox.textContent="";
+
+  if(!dateField.value||!timeField.value){
+    errorBox.textContent="カレンダーから受付可能な日時を選択してください。";
+    document.querySelector(".calendar-wrap").scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  if(!form.reportValidity())return;
+
+  await fetchAvailabilityJsonp();
+  renderCalendar();
+
+  const latestSlots = getNormalizedSlotsForDate(dateField.value);
+  const selectedSlot = latestSlots.find(slot => slot.time === normalizeTime(timeField.value));
+  if(!selectedSlot || selectedSlot.status === "full"){
+    errorBox.textContent="選択された日時は受付対象外、または満席です。カレンダーから選び直してください。";
+    return;
+  }
+
+  const termsChecked = document.getElementById("terms_agreed").checked;
+  const payload = new URLSearchParams({
+    date: dateField.value,
+    time: normalizeTime(timeField.value),
+    name: document.getElementById("customer_name").value.trim(),
+    contact: document.getElementById("reply_contact").value.trim(),
+    details: document.getElementById("booking_details").value.trim(),
+    notes: document.getElementById("item_details").value.trim(),
+    terms_agreed: termsChecked ? "同意する" : "未同意"
+  });
+
+  submitBtn.disabled = true;
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.textContent = "送信中...";
+
+  try{
+    const response = await fetch(GAS_WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: payload.toString()
+    });
+    if(!response.ok) throw new Error("HTTPエラー: " + response.status);
+    const result = await response.json();
+    if(!result || !result.success){
+      throw new Error((result && result.message) || "送信に失敗しました。");
+    }
+
+    statusBox.textContent =
+      "仮受付を受け付けました。\n\n" +
+      [
+        `ステータス：仮受付`,
+        `ご希望日時：${payload.get("date")} ${payload.get("time")}`,
+        `お名前：${payload.get("name")}`,
+        `返信先：${payload.get("contact")}`,
+        `計算・選択内容：${payload.get("details") || "未入力"}`,
+        `持ち込み詳細：${payload.get("notes") || "未入力"}`
+      ].join("\n");
+
+    await fetchAvailabilityJsonp();
+    renderCalendar();
+  }catch(e){
+    statusBox.textContent = "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。\n詳細：" + (e.message || "");
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalBtnText;
+    statusBox.classList.add("show");
+    statusBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+});
+</script>
+</body>
+</html>
