@@ -157,12 +157,16 @@ function renderCalendar(){
     if(date<today){
       const note=document.createElement("span");note.className="no-slots";note.textContent="受付終了";cell.append(note);
     } else if(eventInfo){
-      const mark=document.createElement("span");mark.className="event-mark";mark.textContent="EVENT";cell.append(mark);
+      const mark=document.createElement("span");mark.className="event-mark";
+      mark.textContent=eventInfo.isCancelled?"中止":"EVENT";cell.append(mark);
       if(eventInfo.name){
-        const name=document.createElement("span");name.className="event-info";name.textContent=eventInfo.name;cell.append(name);
+        const name=document.createElement("span");name.className="event-info";
+        name.textContent=eventInfo.isCancelled?`【中止】${eventInfo.name}`:eventInfo.name;
+        cell.append(name);
       }
       if(eventInfo.venue){
-        const venue=document.createElement("span");venue.className="event-info";venue.textContent=eventInfo.venue;cell.append(venue);
+        const venue=document.createElement("span");venue.className="event-info";
+        venue.textContent=eventInfo.venue;cell.append(venue);
       }
     } else if(!slots.length){
       const note=document.createElement("span");note.className="no-slots";note.textContent=CLOSED_DAYS[key]||"受付なし";cell.append(note);
